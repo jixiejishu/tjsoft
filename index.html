@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<title>推荐软件合集 · 电视 / 手机</title>
+<style>
+    /* ============ 主题变量：柔和配色 ============ */
+    :root {
+        --bg: #f4f1ea;
+        --bg-soft: #ece7db;
+        --card: #fbf9f3;
+        --card-hover: #f2eee2;
+        --text: #3a3733;
+        --text-soft: #6f6a62;
+        --accent: #7a9e8e;
+        --accent-soft: #a9c3b6;
+        --border: #e0dacb;
+        --code-bg: #efe9db;
+        --tag-bg: #e4ebE2;
+        --shadow: rgba(120, 110, 90, 0.12);
+        --btn-bg: #e8e2d2;
+    }
+    [data-theme="dark"] {
+        --bg: #23262b;
+        --bg-soft: #2b2f35;
+        --card: #2e323a;
+        --card-hover: #363b44;
+        --text: #d6d9de;
+        --text-soft: #9aa0aa;
+        --accent: #8fb3a3;
+        --accent-soft: #5f7d70;
+        --border: #3b4048;
+        --code-bg: #262a30;
+        --tag-bg: #2f3a35;
+        --shadow: rgba(0, 0, 0, 0.3);
+        --btn-bg: #363b44;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.75;
+        transition: background .4s ease, color .4s ease;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    /* ============ 顶部栏 ============ */
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    header h1 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: .5px;
+    }
+    .theme-btn {
+        background: var(--btn-bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 8px 14px;
+        cursor: pointer;
+        font-size: .9rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: background .3s, transform .2s;
+        white-space: nowrap;
+    }
+    .theme-btn:hover { background: var(--card-hover); }
+    .theme-btn:active { transform: scale(.94); }
+
+    /* ============ 布局容器 ============ */
+    .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 20px 18px 60px;
+    }
+
+    /* ============ 目录 ============ */
+    .toc {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin-bottom: 26px;
+        box-shadow: 0 4px 18px var(--shadow);
+    }
+    .toc h2 { font-size: 1rem; margin-bottom: 12px; color: var(--text-soft); font-weight: 600; }
+    .toc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .toc a {
+        display: inline-block;
+        padding: 6px 12px;
+        background: var(--bg-soft);
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--text);
+        font-size: .88rem;
+        transition: background .25s, color .25s;
+    }
+    .toc a:hover { background: var(--accent); color: #fff; }
+    .toc-sub {
+        margin-top: 12px; padding-top: 10px;
+        border-top: 1px dashed var(--border);
+        display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    }
+    .toc-sub-title { font-size: .82rem; color: var(--text-soft); font-weight: 600; margin-right: 2px; }
+    .toc-sub a { font-size: .8rem; padding: 4px 10px; }
+
+    /* ============ 四层大类结构 ============ */
+    .part {
+        margin-bottom: 30px;
+        padding: 20px 18px 8px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: color-mix(in srgb, var(--bg-soft) 45%, var(--card));
+        box-shadow: 0 4px 18px var(--shadow);
+    }
+    .part-title {
+        font-size: 1.45rem;
+        font-weight: 700;
+        padding-left: 14px;
+        border-left: 5px solid var(--accent);
+        margin-bottom: 6px;
+        letter-spacing: .5px;
+    }
+    .part-desc { font-size: .9rem; color: var(--text-soft); margin: 0 0 14px 14px; }
+    /* 大类内的二级块：去掉原 section 的外框，改为内嵌浅卡 */
+    section.block {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin-bottom: 14px;
+        box-shadow: none;
+    }
+    section.block h3 {
+        font-size: 1.15rem;
+        margin: 4px 0 10px;
+        color: var(--accent);
+        font-weight: 600;
+        padding-left: 10px;
+        border-left: 3px solid var(--accent-soft);
+    }
+    section.block h4 { font-size: 1rem; margin: 14px 0 8px; font-weight: 600; color: var(--text); }
+
+    /* ============ 区块卡片 ============ */
+    section {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px 22px 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 18px var(--shadow);
+        transition: background .4s, border-color .4s;
+    }
+    section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 14px;
+        padding-left: 12px;
+        border-left: 4px solid var(--accent);
+        font-weight: 600;
+    }
+    section h3 {
+        font-size: 1.08rem;
+        margin: 18px 0 10px;
+        color: var(--accent);
+        font-weight: 600;
+    }
+    section h4 { font-size: 1rem; margin: 14px 0 8px; font-weight: 600; }
+    p { margin-bottom: 10px; }
+    ul, ol { padding-left: 22px; margin-bottom: 10px; }
+    li { margin-bottom: 6px; }
+
+    /* ============ 标签 ============ */
+    .tag {
+        display: inline-block;
+        background: var(--tag-bg);
+        color: var(--accent);
+        border-radius: 6px;
+        padding: 2px 9px;
+        font-size: .8rem;
+        margin-left: 6px;
+        vertical-align: middle;
+    }
+
+    /* ============ 链接 ============ */
+    a.link {
+        color: var(--accent);
+        word-break: break-all;
+        text-decoration: none;
+        border-bottom: 1px dashed var(--accent-soft);
+    }
+    a.link:hover { color: var(--accent-soft); }
+
+    /* ============ 代码块 / 接口 ============ */
+    .code-block {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-family: "SF Mono", Consolas, "Courier New", monospace;
+        font-size: .82rem;
+        word-break: break-all;
+        margin: 8px 0;
+        color: var(--text-soft);
+        position: relative;
+    }
+    .code-block .copy {
+        position: absolute;
+        top: 8px; right: 8px;
+        background: var(--btn-bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: .72rem;
+        padding: 3px 8px;
+        cursor: pointer;
+        color: var(--text-soft);
+    }
+    .code-block .copy:hover { background: var(--accent); color: #fff; }
+
+    /* ============ 可点击链接 + 复制 行 ============ */
+    .link-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin: 8px 0;
+        flex-wrap: wrap;
+    }
+    .link-row .link-main {
+        flex: 1 1 auto;
+        min-width: 0;
+        color: var(--accent);
+        text-decoration: none;
+        font-family: "SF Mono", Consolas, "Courier New", monospace;
+        font-size: .85rem;
+        word-break: break-all;
+        border-bottom: 1px dashed var(--accent-soft);
+    }
+    .link-row .link-main:hover { color: var(--accent-soft); }
+    .link-row .open-ico {
+        flex: 0 0 auto;
+        font-size: .9rem;
+    }
+    .link-row .copy {
+        flex: 0 0 auto;
+        background: var(--btn-bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: .74rem;
+        padding: 4px 10px;
+        cursor: pointer;
+        color: var(--text-soft);
+        white-space: nowrap;
+    }
+    .link-row .copy:hover { background: var(--accent); color: #fff; }
+    .link-meta { font-size: .82rem; color: var(--text-soft); margin: 2px 0 10px; }
+    /* 从属条目（如 Free TV 下的客户端） */
+    .sub-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 0 0 6px; padding-left: 14px; border-left: 3px solid var(--line, rgba(128,128,128,.28)); }
+    .sub-item { background: var(--card-soft, rgba(128,128,128,.07)); border-radius: 10px; padding: 10px 12px; }
+    .sub-item .name { font-weight: 600; font-size: .95rem; margin-bottom: 4px; }
+    .sub-item .desc { font-size: .84rem; color: var(--text-soft); line-height: 1.6; }
+    .link-group-title { font-size: .85rem; color: var(--text-soft); margin: 12px 0 4px; font-weight: 600; }
+    .app-card .links { margin-top: 8px; font-size: .8rem; }
+    .app-card .links a { color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent-soft); word-break: break-all; }
+    .app-card .links a:hover { color: var(--accent-soft); }
+
+    /* ============ 提示框 ============ */
+    .note {
+        background: color-mix(in srgb, var(--accent) 12%, var(--card));
+        border-left: 4px solid var(--accent);
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin: 12px 0;
+        font-size: .92rem;
+    }
+    .note.warn {
+        background: color-mix(in srgb, #d9a441 15%, var(--card));
+        border-left-color: #d9a441;
+    }
+    /* 参考教程：醒目标注 */
+    .tip-strong {
+        display: block;
+        margin: 14px 0;
+        padding: 12px 16px;
+        background: color-mix(in srgb, #ffd54a 22%, var(--card));
+        border: 2px solid #e6a700;
+        border-left: 8px solid #e6a700;
+        border-radius: 10px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #8a5a00;
+        letter-spacing: .3px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+        box-shadow: 0 2px 8px rgba(230, 167, 0, .18);
+    }
+    .tip-strong:hover {
+        transform: translateY(-1px);
+        background: color-mix(in srgb, #ffd54a 32%, var(--card));
+        box-shadow: 0 4px 14px rgba(230, 167, 0, .3);
+    }
+    .tip-strong:active { transform: translateY(0); }
+    .tip-strong::after {
+        content: " 点击前往 ↗";
+        font-size: .85rem;
+        font-weight: 600;
+        opacity: .75;
+    }
+    .tip-strong::before {
+        content: "📘 参考教程  ";
+        font-weight: 800;
+    }
+    :root.dark .tip-strong,
+    [data-theme="dark"] .tip-strong {
+        background: color-mix(in srgb, #ffd54a 16%, var(--card));
+        color: #ffd873;
+        border-color: #c89000;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+    }
+
+    /* ============ 步骤 ============ */
+    .steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .steps > li {
+        position: relative;
+        padding-left: 40px;
+        margin-bottom: 12px;
+        counter-increment: step;
+    }
+    .steps > li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0; top: 2px;
+        width: 26px; height: 26px;
+        background: var(--accent);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .8rem;
+        font-weight: 600;
+    }
+
+    /* ============ 软件卡片网格 ============ */
+    .app-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        margin: 12px 0;
+    }
+    .app-card {
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        transition: background .25s, transform .2s;
+    }
+    .app-card:hover { background: var(--card-hover); transform: translateY(-2px); }
+    .app-card .name { font-weight: 600; margin-bottom: 4px; }
+    .app-card .desc { font-size: .82rem; color: var(--text-soft); }
+
+    footer {
+        text-align: center;
+        color: var(--text-soft);
+        font-size: .82rem;
+        padding: 24px 0;
+    }
+
+    /* ============ 大屏 / 电视 / 投影仪 适配 ============ */
+    @media (min-width: 1200px) {
+        .wrap { max-width: 1100px; padding: 30px 24px 80px; }
+        body { font-size: 18px; }
+        section h2,
+        .part-title { font-size: 1.7rem; }
+        header h1 { font-size: 1.35rem; }
+        .theme-btn { font-size: 1rem; padding: 10px 18px; }
+        .toc a { font-size: 1rem; padding: 8px 14px; }
+    }
+    @media (min-width: 1600px) {
+        .wrap { max-width: 1400px; }
+        body { font-size: 20px; }
+        .app-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    }
+
+    /* ============ 手机小屏 ============ */
+    @media (max-width: 520px) {
+        header { padding: 12px 14px; }
+        header h1 { font-size: 1rem; }
+        .wrap { padding: 16px 12px 50px; }
+        section { padding: 18px 16px; border-radius: 14px; }
+        .app-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    }
+
+    /* ============ 横屏车机 / 平板 优化 ============ */
+    @media (orientation: landscape) and (max-height: 500px) {
+        header { padding: 8px 16px; }
+        .toc { padding: 12px 16px; margin-bottom: 16px; }
+        section { margin-bottom: 14px; }
+        body { line-height: 1.6; }
+    }
+
+    /* 焦点可见（电视遥控/车机旋钮导航友好） */
+    a:focus-visible, button:focus-visible, .app-card:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    /* ============ 接口选择器 ============ */
+    .jk-selector { margin: 12px 0; }
+    .jk-selector .jk-bar {
+        display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px;
+    }
+    .jk-selector select {
+        background: var(--bg-soft);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-size: .85rem;
+        cursor: pointer;
+        flex: 1 1 200px;
+        min-width: 0;
+    }
+    .jk-selector .jk-btn {
+        background: var(--btn-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: .8rem;
+        padding: 7px 12px;
+        cursor: pointer;
+        color: var(--text-soft);
+        white-space: nowrap;
+    }
+    .jk-selector .jk-btn:hover { background: var(--accent); color: #fff; }
+    .jk-selector .code-block { margin: 0; }
+    .jk-selector .code-block .copy { display: none; }
+    .jk-list { display: none; }
+    .jk-tip { font-size: .8rem; color: var(--text-soft); margin-top: 6px; }
+
+    /* ============ 分享码一键复制 ============ */
+    .code-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--code-bg);
+        border: 1px dashed var(--border);
+        border-radius: 8px;
+        padding: 3px 6px 3px 10px;
+        font-family: "SF Mono", Consolas, "Courier New", monospace;
+        font-size: .85rem;
+        vertical-align: middle;
+    }
+    .code-chip b { color: var(--accent); letter-spacing: 2px; }
+    .code-chip .copy {
+        background: var(--btn-bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: .7rem;
+        padding: 2px 8px;
+        cursor: pointer;
+        color: var(--text-soft);
+    }
+    .code-chip .copy:hover { background: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📺 推荐软件合集</h1>
+    <button class="theme-btn" id="themeBtn" aria-label="切换日夜模式">
+        <span id="themeIcon">🌙</span><span id="themeText">夜间</span>
+    </button>
+</header>
+
+<div class="wrap">
+
+    <!-- 目录 -->
+    <nav class="toc">
+        <h2>快速导航</h2>
+        <ul>
+            <li><a href="#part1">一、TV版安装</a></li>
+            <li><a href="#part2">二、手机/平板</a></li>
+            <li><a href="#part3">三、网盘下载</a></li>
+            <li><a href="#part4">四、资料导航</a></li>
+        </ul>
+        <div class="toc-sub">
+            <span class="toc-sub-title">一、TV版 明细：</span>
+            <a href="#install">安装方法</a>
+            <a href="#tv">应用商店</a>
+            <a href="#movie">默影视</a>
+            <a href="#live">直播软件</a>
+            <a href="#bili">B站TV</a>
+            <a href="#hongguo">红果TV</a>
+            <a href="#manager">应用管家</a>
+            <a href="#update">软件更新</a>
+        </div>
+    </nav>
+
+    <!-- ========== 一、TV版推荐软件安装（大类） ========== -->
+    <div class="part" id="part1">
+    <h2 class="part-title">一、TV版推荐软件安装</h2>
+    <p class="part-desc">TV 版适用于安卓 7 及以上的机顶盒 / 电视，手机用法类似操作。</p>
+
+    <!-- 1. 安装方法 -->
+    <section class="block" id="install">
+        <h3>1. 安装方法</h3>
+        <h4>方法 1 · U盘复制安装</h4>
+        <p>下载 APK 拷入 U 盘，插入机顶盒安装即可。</p>
+        <h4>方法 2 · 电脑开心电视助手</h4>
+        <p>（网盘内：工具 → 开心电视助手）</p>
+        <ol class="steps">
+            <li>解压后打开 <b>FStbTool</b>，点击主页中间「发现局域网设备」，打开机顶盒或电视。</li>
+            <li>选择本地网卡与网段（如 192.168.0.102（192.168.0.0）/24），扫描结果内连接设备。</li>
+            <li>返回主界面点设备 → 最下方「应用中心」，等待提示「服务启动成功」。</li>
+            <li>可在「应用管理」右下角逐个装，或左侧「更多功能」里单个 / 批量安装。</li>
+        </ol>
+        <h4>方法 3 · 手机 / 电脑推送</h4>
+        <p>手机或电脑下载好软件，推送到机顶盒安装（如当贝市场、TVBee 助手、影视的推送功能）。</p>
+    </section>
+
+    <!-- 2. 应用商店 -->
+    <section class="block" id="tv">
+        <h3>2. 先装两个应用商店</h3>
+        <div class="app-grid">
+            <div class="app-card">
+                <div class="name">TVBee <span class="tag">tvbee-store</span></div>
+                <div class="desc">TVBee 应用商店</div>
+                <div class="links">官网：<a href="https://tvbee.net/" target="_blank" rel="noopener">tvbee.net</a></div>
+            </div>
+            <div class="app-card">
+                <div class="name">TVBee 助手</div>
+                <div class="desc">可通过分享码分享软件</div>
+                <div class="links">官网：<a href="https://tvbee.net/" target="_blank" rel="noopener">tvbee.net</a></div>
+            </div>
+            <div class="app-card">
+                <div class="name">Open Shelf</div>
+                <div class="desc">仅 TV 版，手机实际也能用，可更新多数软件</div>
+                <div class="links">项目：<a href="https://github.com/wingedpanther/openshelf" target="_blank" rel="noopener">github.com/wingedpanther/openshelf</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 默影视 -->
+    <section class="block" id="movie">
+        <h3>3. 默影视</h3>
+        <p class="link-meta">项目地址：<a class="link" href="https://github.com/Silent1566/webhtv" target="_blank" rel="noopener">github.com/Silent1566/webhtv</a></p>
+        <h4>3.1 安装</h4>
+        <p>打开 Open Shelf → 分类选「流媒体」→ 向下找到「默影视」安装；或直接 U盘复制文件安装。</p>
+
+        <h4>3.2 使用方法</h4>
+        <ol class="steps">
+            <li>打开默影视 →「设置」按 OK → 选「点播」按 OK。</li>
+            <li>选「新增」按 OK → 选「请输入配置」。（手机直接填接口即可）</li>
+        </ol>
+        <p><b>两种方法填入接口：</b></p>
+        <ul>
+            <li><b>方法1</b>：手机浏览器扫码或输入访问地址 → 界面最下方选「設定」（繁体）→ 填接口 → 点「確定」。</li>
+            <li><b>方法2</b>：若输入法支持手机扫码填入，可直接扫码填接口。</li>
+        </ul>
+
+        <a class="tip-strong" href="#part3">网盘内《使用教程》-《影视使用教程》→ 前往「三、网盘下载」</a>
+
+        <div class="note">
+            多线路接口（内容相同，四选一即可，可一次导入多个）：
+            <div class="jk-selector" id="jkSelector">
+                <div class="jk-bar">
+                    <select id="jkSelect" aria-label="选择接口线路">
+                        <option value="https://gh-proxy.org/https://raw.githubusercontent.com/jixiejishu/tvboxinformation/main/tvboxtools/jk/dxl/T%26S.txt">线路 1 · gh-proxy 代理</option>
+                        <option value="https://cdn.jsdelivr.net/gh/jixiejishu/tvboxinformation@main/tvboxtools/jk/dxl/T%26S.txt">线路 2 · jsDelivr CDN</option>
+                        <option value="https://gitlab.com/jixiejishu/tvboxinformation/-/raw/main/tvboxtools/jk/dxl/T&S.txt">线路 3 · GitLab</option>
+                        <option value="https://fastlink.cokey.xyz/f/RNBYso/T&S.txt">线路 4 · 酷云</option>
+                    </select>
+                    <button class="jk-btn" id="jkCopy">复制当前</button>
+                    <button class="jk-btn" id="jkOpen">打开</button>
+                    <button class="jk-btn" id="jkCopyAll">复制全部</button>
+                </div>
+                <div class="code-block" id="jkCurrent">https://gh-proxy.org/https://raw.githubusercontent.com/jixiejishu/tvboxinformation/main/tvboxtools/jk/dxl/T%26S.txt<button class="copy">复制</button></div>
+                <div class="jk-tip">切换下拉可查看不同线路；「复制全部」会一次粘贴所有接口，方便批量导入。</div>
+                <div class="jk-list">
+                    <div class="code-block">https://gh-proxy.org/https://raw.githubusercontent.com/jixiejishu/tvboxinformation/main/tvboxtools/jk/dxl/T%26S.txt</div>
+                    <div class="code-block">https://cdn.jsdelivr.net/gh/jixiejishu/tvboxinformation@main/tvboxtools/jk/dxl/T%26S.txt</div>
+                    <div class="code-block">https://gitlab.com/jixiejishu/tvboxinformation/-/raw/main/tvboxtools/jk/dxl/T&S.txt</div>
+                    <div class="code-block">https://fastlink.cokey.xyz/f/RNBYso/T&S.txt</div>
+                </div>
+            </div>
+        </div>
+
+        <h4>3.3 切换线路 / 恢复出厂</h4>
+        <ul>
+            <li>填接口点确定后，点播右侧「小房子」右边可切换线路。</li>
+            <li>直播会随点播自动切换对应直播线路。</li>
+            <li><b>恢复出厂</b>：设置 → 个性设置 → 向下滑「重置APP」。接口地址会变，重导时不想逐个删可直接重置。</li>
+        </ul>
+
+        <h4>3.4 切换站点</h4>
+        <p>按返回到主页，左上角图标右边文字选择后按 OK 切换站点。主页「直播」进入即直播，点菜单可设置、切换直播线路（需点播线路内含直播接口，否则无效）。</p>
+
+        <h4>3.5 其他影视软件</h4>
+        <div class="note warn">
+            默影视是“影视”众多版本之一。很多“影视”版本包名相同，<b>不能共存</b>。原版及多数开发版设置较保守、无重置功能，需用应用商店或系统功能清除数据。
+        </div>
+        <div class="app-grid">
+            <div class="app-card"><div class="name">星落 <span class="tag">推荐</span></div><div class="desc">与影视类似的播放器，有 TV 版 / 手机版</div></div>
+        </div>
+    </section>
+
+    <!-- 4. 直播软件 -->
+    <section class="block" id="live">
+        <h3>4. 直播软件</h3>
+
+        <h4>4.1 柠檬IPTV直播</h4>
+        <div class="app-grid">
+            <div class="app-card">
+                <div class="name">柠檬IPTV直播</div>
+                <div class="desc">U盘复制文件安装</div>
+                <div class="links">项目：<a href="https://github.com/jia070310/lemonTV" target="_blank" rel="noopener">github.com/jia070310/lemonTV</a></div>
+            </div>
+        </div>
+
+        <h4>4.2 zbds</h4>
+        <div class="app-grid">
+            <div class="app-card">
+                <div class="name">zbds</div>
+                <div class="desc">U盘复制文件安装，分辨率有点低</div>
+                <div class="links">
+                    项目：<a href="https://github.com/vbskycn/iptv" target="_blank" rel="noopener">github.com/vbskycn/iptv</a><br>
+                    直播：<a href="https://live.zbds.top/" target="_blank" rel="noopener">live.zbds.top</a><br>
+                    App下载：<a href="https://izbds.com/aztv/" target="_blank" rel="noopener">izbds.com/aztv</a>
+                </div>
+            </div>
+        </div>
+
+        <h4>4.3 Free TV</h4>
+        <div class="app-grid">
+            <div class="app-card">
+                <div class="name">Free TV</div>
+                <div class="desc">项目内提供 App 下载</div>
+                <div class="links">
+                    项目：<a href="https://github.com/wangjiayun110-art/iptv-web" target="_blank" rel="noopener">github.com/wangjiayun110-art/iptv-web</a><br>
+                    导航网址：<a href="https://nav.freetv.us.ci/" target="_blank" rel="noopener">nav.freetv.us.ci</a>
+                </div>
+            </div>
+        </div>
+        <p class="link-meta">Free TV 项目内提供 App 下载：</p>
+        <div class="sub-list">
+            <div class="sub-item">
+                <div class="name">freetv-app</div>
+                <div class="desc">Free TV 客户端，没有港澳界面。</div>
+            </div>
+            <div class="sub-item">
+                <div class="name">gangtaitong（视界通）</div>
+                <div class="desc">同项目内客户端，有港澳节目。</div>
+            </div>
+        </div>
+
+        <h4>4.4 星河电视</h4>
+        <div class="app-grid">
+            <div class="app-card">
+                <div class="name">星河电视</div>
+                <div class="desc">U盘安装</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. bilibili TV 版 -->
+    <section class="block" id="bili">
+        <h3>5. bilibili TV 版</h3>
+        <h4>BT（bilibili TV）</h4>
+        <p>U盘复制文件安装，扫码登录即可用。Open Shelf 里有很多第三方版本，可找新版的。</p>
+    </section>
+
+    <!-- 6. 红果 TV 版 -->
+    <section class="block" id="hongguo">
+        <h3>6. 红果 TV 版</h3>
+        <h4>6.1 HGTV（手机电视通用）</h4>
+        <p>TVBee 商店 → 首页「社区星选」→「无广影音」→ 下滑选 HGTV；或 U盘复制文件安装。打开软件选 TV（手机选“手机”）。也可试试里面的「红果短剧 TV」。</p>
+
+        <h4>6.2 仙果TV</h4>
+        <p>U盘复制文件安装。</p>
+    </section>
+
+    <!-- 7. 应用管家 -->
+    <section class="block" id="manager">
+        <h3>7. 应用管家（可选）</h3>
+        <p>U盘复制文件安装，用于管理机顶盒上的应用。</p>
+        <p class="link-meta">发布地址：</p>
+        <div class="link-row">
+            <a class="link-main" href="https://www.52pojie.cn/thread-2139359-1-1.html" target="_blank" rel="noopener"><span class="open-ico">🔗</span> 52pojie.cn/thread-2139359-1-1.html</a>
+            <button class="copy" data-url="https://www.52pojie.cn/thread-2139359-1-1.html">复制</button>
+        </div>
+        <p class="link-meta">下载网盘：</p>
+        <div class="link-row">
+            <a class="link-main" href="https://share.feijipan.com/s/ZHVcIJIu" target="_blank" rel="noopener"><span class="open-ico">🔗</span> share.feijipan.com/s/ZHVcIJIu</a>
+            <button class="copy" data-url="https://share.feijipan.com/s/ZHVcIJIu">复制</button>
+        </div>
+    </section>
+
+    <!-- 8. 软件更新 -->
+    <section class="block" id="update">
+        <h3>8. 软件更新</h3>
+        <ul>
+            <li><b>Open Shelf</b>：可更新大部分软件。</li>
+            <li>其余软件：一般在 设置 → 关于软件。</li>
+            <li>影视 / 默影视：设置 → 软件版本。</li>
+            <li>仙果 / 星落 / 星河：需手动更新。</li>
+        </ul>
+    </section>
+
+    </div><!-- /一、TV版 part1 -->
+
+    <!-- ========== 二、手机 / 平板软件推荐（大类） ========== -->
+    <div class="part" id="part2">
+    <h2 class="part-title">二、手机 / 平板软件推荐</h2>
+    <section class="block">
+        <h3>2.1 影视类软件（网盘内“其他”目录）</h3>
+        <div class="app-grid">
+            <div class="app-card"><div class="name">默影视</div><div class="desc">参考 TV 版安装</div></div>
+            <div class="app-card"><div class="name">星落 手机版</div><div class="desc">参考 TV 版安装</div></div>
+            <div class="app-card"><div class="name">HGTV</div><div class="desc">参考 TV 版安装</div></div>
+        </div>
+
+        <h3>2.2 音乐软件</h3>
+        <div class="app-grid">
+            <div class="app-card">
+                <div class="name">洛雪音乐</div>
+                <div class="desc">lx-music</div>
+                <div class="links">
+                    官网：<a href="https://lxmusic.toside.cn/" target="_blank" rel="noopener">lxmusic.toside.cn</a><br>
+                    项目(电脑版)：<a href="https://github.com/lyswhut/lx-music-desktop" target="_blank" rel="noopener">lx-music-desktop</a><br>
+                    手机版：<a href="https://github.com/lyswhut/lx-music-mobile" target="_blank" rel="noopener">lx-music-mobile</a>
+                </div>
+            </div>
+            <div class="app-card">
+                <div class="name">MusicFree</div>
+                <div class="desc">插件化音乐播放器</div>
+                <div class="links">
+                    官网：<a href="https://musicfree.catcat.work/" target="_blank" rel="noopener">musicfree.catcat.work</a><br>
+                    安卓版：<a href="https://github.com/maotoumao/MusicFree" target="_blank" rel="noopener">MusicFree</a><br>
+                    电脑版：<a href="https://github.com/maotoumao/MusicFreeDesktop" target="_blank" rel="noopener">MusicFreeDesktop</a>
+                </div>
+            </div>
+        </div>
+
+        <h3>2.3 应用商店（官网）</h3>
+        <div class="app-grid">
+            <div class="app-card">
+                <div class="name">Appteka</div>
+                <div class="desc">GitHub 上开源 / 破解 / 小众软件</div>
+                <div class="links">
+                    <a href="https://apptekas.net.cn/" target="_blank" rel="noopener">apptekas.net.cn</a><br>
+                    <a href="https://appteka.store/" target="_blank" rel="noopener">appteka.store</a>
+                </div>
+            </div>
+            <div class="app-card">
+                <div class="name">komi-store</div>
+                <div class="desc">GitHub 各种开源软件</div>
+                <div class="links">
+                    官网：<a href="https://komistore.app/" target="_blank" rel="noopener">komistore.app</a><br>
+                    项目：<a href="https://github.com/komi-store/komi-store" target="_blank" rel="noopener">komi-store</a>
+                </div>
+            </div>
+            <div class="app-card">
+                <div class="name">Neon Store</div>
+                <div class="desc">主打开源</div>
+                <div class="links">
+                    项目：<a href="https://github.com/NeoApplications/Neo-Store" target="_blank" rel="noopener">Neo-Store</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div><!-- /二、手机平板 part2 -->
+
+    <!-- ========== 三、推荐软件合集 · 网盘下载（大类） ========== -->
+    <div class="part" id="part3">
+    <h2 class="part-title">三、推荐软件合集 · 网盘下载</h2>
+    <section class="block" id="download">
+        <div class="note warn">《常用影音软件》→《推荐软件合集》版本可能较旧，隔段时间才更新；影视可用下方链接直接下载。</div>
+
+        <p><b>小飞机云盘（免登录下载）</b>　分享码 <span class="code-chip">分享码 <b>2612</b><button class="copy" data-code="2612">复制</button></span></p>
+        <div class="link-row">
+            <a class="link-main" href="https://share.feijipan.com/s/AnEEQTwX" target="_blank" rel="noopener"><span class="open-ico">🔗</span> https://share.feijipan.com/s/AnEEQTwX</a>
+            <button class="copy" data-url="https://share.feijipan.com/s/AnEEQTwX">复制</button>
+        </div>
+
+        <p><b>光鸭云盘（需登录，App下载）</b>　提取码 <span class="code-chip">提取码 <b>2612</b><button class="copy" data-code="2612">复制</button></span></p>
+        <div class="link-row">
+            <a class="link-main" href="https://www.guangyapan.com/s/1983514265484460119_anC4JfKtd3Ne69T1" target="_blank" rel="noopener"><span class="open-ico">🔗</span> https://www.guangyapan.com/s/1983514265484460119_anC4JfKtd3Ne69T1</a>
+            <button class="copy" data-url="https://www.guangyapan.com/s/1983514265484460119_anC4JfKtd3Ne69T1">复制</button>
+        </div>
+
+        <p><b>蓝奏云（仅推荐软件合集，免登录）</b>　密码 <span class="code-chip">密码 <b>2612</b><button class="copy" data-code="2612">复制</button></span></p>
+        <div class="link-row">
+            <a class="link-main" href="https://wwbdn.lanzouu.com/b00rplwr7g" target="_blank" rel="noopener"><span class="open-ico">🔗</span> https://wwbdn.lanzouu.com/b00rplwr7g</a>
+            <button class="copy" data-url="https://wwbdn.lanzouu.com/b00rplwr7g">复制</button>
+        </div>
+        <p class="link-meta">蓝奏云限制多，文件小于 100M，网盘内没有大文件，不显示下级文件夹。</p>
+
+        <div class="note">手机上下载 APK 需把浏览器改成“电脑模式（UA）”。</div>
+    </section>
+    </div><!-- /三、网盘 part3 -->
+
+    <!-- ========== 四、常用资料导航（大类） ========== -->
+    <div class="part" id="part4">
+    <h2 class="part-title">四、常用资料导航</h2>
+    <section class="block" id="nav">
+        <p class="link-meta">点击链接直接打开，右侧「复制」可拷贝网址：</p>
+        <div class="link-row">
+            <a class="link-main" href="https://dh-cpc.pages.dev" target="_blank" rel="noopener"><span class="open-ico">🔗</span> 网址1 · https://dh-cpc.pages.dev</a>
+            <button class="copy" data-url="https://dh-cpc.pages.dev">复制</button>
+        </div>
+        <div class="link-row">
+            <a class="link-main" href="https://d.jxjs888666.top" target="_blank" rel="noopener"><span class="open-ico">🔗</span> 网址1备用 · https://d.jxjs888666.top</a>
+            <button class="copy" data-url="https://d.jxjs888666.top">复制</button>
+        </div>
+        <div class="link-row">
+            <a class="link-main" href="https://dhpage.surge.sh" target="_blank" rel="noopener"><span class="open-ico">🔗</span> 网址2 · https://dhpage.surge.sh</a>
+            <button class="copy" data-url="https://dhpage.surge.sh">复制</button>
+        </div>
+    </section>
+    </div><!-- /四、导航 part4 -->
+
+    <footer>推荐软件合集 · 内容整理自网络搜索，仅供个人学习参考</footer>
+
+</div>
+
+<script>
+    // ============ 日夜模式切换 ============
+    const btn = document.getElementById('themeBtn');
+    const icon = document.getElementById('themeIcon');
+    const text = document.getElementById('themeText');
+    const root = document.documentElement;
+
+    function applyTheme(t) {
+        if (t === 'dark') {
+            root.setAttribute('data-theme', 'dark');
+            icon.textContent = '☀️';
+            text.textContent = '白天';
+        } else {
+            root.removeAttribute('data-theme');
+            icon.textContent = '🌙';
+            text.textContent = '夜间';
+        }
+        try { localStorage.setItem('theme', t); } catch (e) {}
+    }
+
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        saved = 'dark';
+    }
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+
+    btn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        applyTheme(isDark ? 'light' : 'dark');
+    });
+
+    // ============ 一键复制接口（代码块） ============
+    document.querySelectorAll('.code-block .copy').forEach(b => {
+        b.addEventListener('click', (e) => {
+            e.preventDefault();
+            const txt = b.parentElement.textContent.replace('复制', '').trim();
+            const done = () => {
+                const old = b.textContent;
+                b.textContent = '已复制';
+                setTimeout(() => b.textContent = old, 1200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(done).catch(done);
+            } else {
+                const t = document.createElement('textarea');
+                t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0';
+                document.body.appendChild(t); t.select();
+                try { document.execCommand('copy'); } catch (err) {}
+                document.body.removeChild(t);
+                done();
+            }
+        });
+    });
+
+    // ============ 通用复制方法 ============
+    function copyText(txt, done) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt, done); });
+        } else {
+            fallbackCopy(txt, done);
+        }
+    }
+    function fallbackCopy(txt, done) {
+        const t = document.createElement('textarea');
+        t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(t);
+        done && done();
+    }
+    function flash(btn, msg) {
+        const old = btn.textContent;
+        btn.textContent = msg || '已复制';
+        setTimeout(() => btn.textContent = old, 1200);
+    }
+
+    // ============ 默影视 接口下拉切换 ============
+    const jkSelect = document.getElementById('jkSelect');
+    const jkCurrent = document.getElementById('jkCurrent');
+    if (jkSelect && jkCurrent) {
+        const renderCurrent = () => {
+            // 保留代码块内的复制按钮
+            jkCurrent.childNodes[0].nodeValue = jkSelect.value + ' ';
+        };
+        jkSelect.addEventListener('change', renderCurrent);
+        renderCurrent();
+
+        document.getElementById('jkCopy').addEventListener('click', function () {
+            copyText(jkSelect.value, () => flash(this));
+        });
+        document.getElementById('jkOpen').addEventListener('click', function () {
+            window.open(jkSelect.value, '_blank', 'noopener');
+        });
+        document.getElementById('jkCopyAll').addEventListener('click', function () {
+            const all = Array.from(jkSelect.options).map(o => o.value).join('\n');
+            copyText(all, () => flash(this, '已复制全部'));
+        });
+        // 代码块内自带的复制按钮
+        const innerCopy = jkCurrent.querySelector('.copy');
+        if (innerCopy) {
+            innerCopy.addEventListener('click', function (e) {
+                e.preventDefault();
+                copyText(jkSelect.value, () => flash(this));
+            });
+        }
+    }
+
+    // ============ 网盘 分享码/提取码 一键复制 ============
+    document.querySelectorAll('.code-chip .copy').forEach(b => {
+        b.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            copyText(b.getAttribute('data-code') || '', () => flash(b, '已复制'));
+        });
+    });
+
+    // ============ 一键复制链接（可点击+复制并存） ============
+    document.querySelectorAll('.link-row .copy').forEach(b => {
+        b.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const txt = b.getAttribute('data-url') || '';
+            const done = () => {
+                const old = b.textContent;
+                b.textContent = '已复制';
+                setTimeout(() => b.textContent = old, 1200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(done).catch(done);
+            } else {
+                const t = document.createElement('textarea');
+                t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0';
+                document.body.appendChild(t); t.select();
+                try { document.execCommand('copy'); } catch (err) {}
+                document.body.removeChild(t);
+                done();
+            }
+        });
+    });
+</script>
+</body>
+</html>
