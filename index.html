@@ -299,48 +299,6 @@
         background: color-mix(in srgb, #d9a441 15%, var(--card));
         border-left-color: #d9a441;
     }
-    /* 参考教程：醒目标注 */
-    .tip-strong {
-        display: block;
-        margin: 14px 0;
-        padding: 12px 16px;
-        background: color-mix(in srgb, #ffd54a 22%, var(--card));
-        border: 2px solid #e6a700;
-        border-left: 8px solid #e6a700;
-        border-radius: 10px;
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: #8a5a00;
-        letter-spacing: .3px;
-        text-decoration: none;
-        cursor: pointer;
-        transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
-        box-shadow: 0 2px 8px rgba(230, 167, 0, .18);
-    }
-    .tip-strong:hover {
-        transform: translateY(-1px);
-        background: color-mix(in srgb, #ffd54a 32%, var(--card));
-        box-shadow: 0 4px 14px rgba(230, 167, 0, .3);
-    }
-    .tip-strong:active { transform: translateY(0); }
-    .tip-strong::after {
-        content: " 点击前往 ↗";
-        font-size: .85rem;
-        font-weight: 600;
-        opacity: .75;
-    }
-    .tip-strong::before {
-        content: "📘 参考教程  ";
-        font-weight: 800;
-    }
-    :root.dark .tip-strong,
-    [data-theme="dark"] .tip-strong {
-        background: color-mix(in srgb, #ffd54a 16%, var(--card));
-        color: #ffd873;
-        border-color: #c89000;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
-    }
-
     /* ============ 步骤 ============ */
     .steps { counter-reset: step; list-style: none; padding-left: 0; }
     .steps > li {
@@ -362,6 +320,50 @@
         justify-content: center;
         font-size: .8rem;
         font-weight: 600;
+    }
+
+    /* ============ 视频教程 ============ */
+    .video-tutorial {
+        margin: 16px 0;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card);
+    }
+    .video-tutorial-title {
+        font-weight: 600;
+        font-size: .95rem;
+        margin-bottom: 10px;
+        color: var(--accent);
+    }
+    .video-tutorial-list {
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+    }
+    .video-tutorial-list > li {
+        padding: 8px 0;
+    }
+    .video-tutorial-list > li:not(:last-child) {
+        border-bottom: 1px dashed var(--border);
+    }
+    .video-tutorial-name {
+        display: inline-block;
+        font-weight: 600;
+        margin-right: 8px;
+        color: var(--text);
+    }
+    .video-tutorial-desc {
+        color: var(--text-soft);
+        font-size: .9rem;
+    }
+    .video-tutorial-player {
+        display: block;
+        width: 100%;
+        max-width: 480px;
+        margin-top: 8px;
+        border-radius: 8px;
+        background: #000;
     }
 
     /* ============ 软件卡片网格 ============ */
@@ -546,14 +548,19 @@
         <h3>2. 先装两个应用商店</h3>
         <div class="app-grid">
             <div class="app-card">
-                <div class="name">TVBee <span class="tag">tvbee-store</span></div>
+                <div class="name">TVBee 官网 <span class="tag">TVBee 官网</span></div>
+                <div class="desc">TVBee 官网</div>
+                <div class="links">官网：<a href="https://tvbee.net" target="_blank" rel="noopener">tvbee.net</a></div>
+            </div>
+            <div class="app-card">
+                <div class="name">TVBee 应用商店 <span class="tag">tvbee-store</span></div>
                 <div class="desc">TVBee 应用商店</div>
-                <div class="links">官网：<a href="https://tvbee.net/" target="_blank" rel="noopener">tvbee.net</a></div>
+                <div class="links">官网：<a href="https://tvbee.net/index.html" target="_blank" rel="noopener">tvbee.net</a></div>
             </div>
             <div class="app-card">
                 <div class="name">TVBee 助手</div>
                 <div class="desc">可通过分享码分享软件</div>
-                <div class="links">官网：<a href="https://tvbee.net/" target="_blank" rel="noopener">tvbee.net</a></div>
+                <div class="links">官网：<a href="https://tvbee.net/sender.html" target="_blank" rel="noopener">tvbee.net</a></div>
             </div>
             <div class="app-card">
                 <div class="name">Open Shelf</div>
@@ -571,6 +578,22 @@
         <p>打开 Open Shelf → 分类选「流媒体」→ 向下找到「默影视」安装；或直接 U盘复制文件安装。</p>
 
         <h4>3.2 使用方法</h4>
+
+        <div class="video-tutorial">
+            <div class="video-tutorial-title">🎬 视频教程</div>
+            <ul class="video-tutorial-list">
+                <li>
+                    <span class="video-tutorial-name">参考教程</span>
+                    <span class="video-tutorial-desc">网盘内《使用教程》-《影视使用教程》</span>
+                </li>
+                <li>
+                    <span class="video-tutorial-name">TV版视频教程</span>
+                    <video class="video-tutorial-player" src="https://mpimg.cn/view.php/58556f59302fcd9e370d63075be63796.mp4" controls preload="none" playsinline>您的浏览器不支持视频播放，请<a href="https://mpimg.cn/view.php/58556f59302fcd9e370d63075be63796.mp4">点此下载观看</a>。</video>
+                </li>
+            </ul>
+        </div>
+
+
         <ol class="steps">
             <li>打开默影视 →「设置」按 OK → 选「点播」按 OK。</li>
             <li>选「新增」按 OK → 选「请输入配置」。（手机直接填接口即可）</li>
@@ -580,9 +603,6 @@
             <li><b>方法1</b>：手机浏览器扫码或输入访问地址 → 界面最下方选「設定」（繁体）→ 填接口 → 点「確定」。</li>
             <li><b>方法2</b>：若输入法支持手机扫码填入，可直接扫码填接口。</li>
         </ul>
-
-        <a class="tip-strong" href="#part3">网盘内《使用教程》-《影视使用教程》→ 前往「三、网盘下载」</a>
-
         <div class="note">
             多线路接口（内容相同，四选一即可，可一次导入多个）：
             <div class="jk-selector" id="jkSelector">
@@ -607,6 +627,8 @@
                 </div>
             </div>
         </div>
+
+
 
         <h4>3.3 切换线路 / 恢复出厂</h4>
         <ul>
@@ -737,9 +759,24 @@
     <section class="block">
         <h3>2.1 影视类软件（网盘内“其他”目录）</h3>
         <div class="app-grid">
-            <div class="app-card"><div class="name">默影视</div><div class="desc">参考 TV 版安装</div></div>
+            <div class="app-card"><div class="name">默影视</div><div class="desc">参考 TV 版教程 （区别是接口导入不需要扫码）</div></div>
             <div class="app-card"><div class="name">星落 手机版</div><div class="desc">参考 TV 版安装</div></div>
             <div class="app-card"><div class="name">HGTV</div><div class="desc">参考 TV 版安装</div></div>
+        </div>
+
+        <h4>默影视 · 手机版视频教程</h4>
+        <div class="video-tutorial">
+            <div class="video-tutorial-title">🎬 视频教程</div>
+            <ul class="video-tutorial-list">
+                <li>
+                    <span class="video-tutorial-name">参考教程</span>
+                    <span class="video-tutorial-desc">网盘内《使用教程》-《影视使用教程》</span>
+                </li>
+                <li>
+                    <span class="video-tutorial-name">手机版视频教程</span>
+                    <video class="video-tutorial-player" src="https://mpimg.cn/view.php/61f7eebee818a2e56fe5850842595a77.mp4" controls preload="none" playsinline>您的浏览器不支持视频播放，请<a href="https://mpimg.cn/view.php/61f7eebee818a2e56fe5850842595a77.mp4">点此下载观看</a>。</video>
+                </li>
+            </ul>
         </div>
 
         <h3>2.2 音乐软件</h3>
@@ -821,26 +858,6 @@
         <div class="note">手机上下载 APK 需把浏览器改成“电脑模式（UA）”。</div>
     </section>
     </div><!-- /三、网盘 part3 -->
-
-    <!-- ========== 四、常用资料导航（大类） ========== -->
-    <div class="part" id="part4">
-    <h2 class="part-title">四、常用资料导航</h2>
-    <section class="block" id="nav">
-        <p class="link-meta">点击链接直接打开，右侧「复制」可拷贝网址：</p>
-        <div class="link-row">
-            <a class="link-main" href="https://dh-cpc.pages.dev" target="_blank" rel="noopener"><span class="open-ico">🔗</span> 网址1 · https://dh-cpc.pages.dev</a>
-            <button class="copy" data-url="https://dh-cpc.pages.dev">复制</button>
-        </div>
-        <div class="link-row">
-            <a class="link-main" href="https://d.jxjs888666.top" target="_blank" rel="noopener"><span class="open-ico">🔗</span> 网址1备用 · https://d.jxjs888666.top</a>
-            <button class="copy" data-url="https://d.jxjs888666.top">复制</button>
-        </div>
-        <div class="link-row">
-            <a class="link-main" href="https://dhpage.surge.sh" target="_blank" rel="noopener"><span class="open-ico">🔗</span> 网址2 · https://dhpage.surge.sh</a>
-            <button class="copy" data-url="https://dhpage.surge.sh">复制</button>
-        </div>
-    </section>
-    </div><!-- /四、导航 part4 -->
 
     <footer>推荐软件合集 · 内容整理自网络搜索，仅供个人学习参考</footer>
 
